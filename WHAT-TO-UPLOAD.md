@@ -1,48 +1,41 @@
 # What to upload
 
-## Add / replace
+Copy-only update. One file.
 
 | File | Goes to |
 | --- | --- |
 | `index.html` | repo root (replace the existing one) |
-| `assets/images/lr_img_14.webp` | `assets/images/` (new file) |
-| `assets/images/lr_img_22.webp` | `assets/images/` (new file) |
-| `assets/images/lr_img_23.webp` | `assets/images/` (new file) |
-| `assets/images/lr_img_24.webp` | `assets/images/` (new file) |
-| `assets/images/lr_img_29.webp` | `assets/images/` (new file) |
-| `assets/images/lr_img_10.jpg` | `assets/images/` (replace the existing one) |
-| `assets/videos/lr_video_1.mp4` | `assets/videos/` (replace the existing one) |
 
-## Delete
-
-Nine images are no longer referenced. Delete them in the same commit:
-
-- `assets/images/lr_img_14.jpg`  ← replaced by the `.webp` above
-- `assets/images/lr_img_22.jpg`  ← replaced by the `.webp` above
-- `assets/images/lr_img_23.jpg`  ← replaced by the `.webp` above
-- `assets/images/lr_img_24.jpg`  ← replaced by the `.webp` above
-- `assets/images/lr_img_16.jpg`
-- `assets/images/lr_img_17.jpg`
-- `assets/images/lr_img_18.jpg`
-- `assets/images/lr_img_19.jpg`
-- `assets/images/lr_img_20.jpg`
+No image or video changes — the `assets/` folder stays exactly as it is.
 
 ## What changed
 
-- **New user flow diagram** (Situation) — the 1x export (4194px).
-- **User journeys** — all four maps replaced with the simplified versions:
-  1. Registration journey, non-policyholder
-  2. Registration journey, policyholder
-  3. Login first time journey
-  4. Login subsequent journey
-- **Zoom** — enlarged diagrams now open fitted to the window at every screen size;
-  a click or tap switches to full size. Previously this only happened on phones.
-- **Journey Prototype** — new screen recording (734x1592, up from 440x952), with a
-  matching poster frame.
-- **Step 2** — login method sentence rephrased.
-- **Step 4** — closing paragraph about email as username / OTP removed.
-- **Findings** — "shipped journeys" carousel removed; "completion rates improved
-  across the board" sentence removed.
-- **Results against target** — Non-Customer now reads Full (6 steps) / Skip (5 steps).
+Structure change plus copy edits.
 
-After the commit: 60 asset files referenced, 60 on disk, none unused.
+1. **Process, step 4 (Credentials people already hold)** — new closing paragraph:
+   UAT flagged the gap before release, it was ticketed, and it shipped as a known
+   gap because making email mandatory for policyholders meant a phone-to-email
+   migration that was not ready.
+
+2. **Research findings moved into Process** as step 6, before the results section.
+   It now reads as the step that informed the change rather than as an outcome.
+   Its copy also notes that the account creation stress point matched what UAT had
+   already flagged.
+
+3. **Findings renamed to Outcome** in the section heading, the desktop nav and the
+   mobile stepper.
+
+4. **Outcome, Reflection** — reworded. The research ran after launch rather than
+   before it, but it still changed the design: the findings showed the account
+   creation page was not needed as a step of its own, so the step was removed and
+   email made mandatory for everyone, new and existing users.
+
+5. **Carousel layout fix** — slides no longer stretch to the height of the tallest
+   map, so each caption sits on its own image instead of floating a few hundred
+   pixels below it. The frame now resizes to the slide on screen, and the active
+   slide is detected by centre position rather than by how much of it is visible
+   (a tall map could never cover enough of a short frame to register).
+
+6. **Mobile menu button** — now sits on a rounded-square scrim (62% black, blurred)
+   with light bars, instead of bare dark bars with a drop shadow. It stays readable
+   wherever it lands as the page scrolls over cards.
